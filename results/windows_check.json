@@ -1,0 +1,87 @@
+{
+ "check_H_psi": 1.3322676295501878e-15,
+ "truncation": {
+  "3.8-4.2": {
+   "P_proj": 0.6126228657071844,
+   "P_Kij_true": 0.6291069824833904,
+   "P_Kij_window_data": 0.6096143885928323
+  },
+  "3.5-4.5": {
+   "P_proj": 0.9707809613321452,
+   "P_Kij_true": 0.9722553732577028,
+   "P_Kij_window_data": 0.9701855426970798
+  }
+ },
+ "pulse": {
+  "base": [
+   0.5074636998317476,
+   0.5074626463235257
+  ],
+  "added": [
+   {
+    "support": [
+     4.55,
+     5.05
+    ],
+    "P_proj_cond": 0.5074636998317476,
+    "P_Kij_cond": 0.5043588642549495
+   },
+   {
+    "support": [
+     5.0,
+     5.5
+    ],
+    "P_proj_cond": 0.5074636998317474,
+    "P_Kij_cond": 0.5065834439030882
+   },
+   {
+    "support": [
+     6.0,
+     6.5
+    ],
+    "P_proj_cond": 0.5074636998317476,
+    "P_Kij_cond": 0.5071464950761215
+   }
+  ]
+ },
+ "HW_squared_plus_1_anti": 6.047030147447203e-16,
+ "HW_orthogonal_anti": 0.0,
+ "HW_periodic_kills_constant": 1.3808863733098524e-15,
+ "HW_anti_on_constant": 1.0,
+ "window_T": 1.9998779296875,
+ "grid_spacing_h_over_T": 3.141784412892338,
+ "offset_h_over_2T": 1.570892206446169,
+ "window_phase_average": {
+  "3-5": {
+   "norm_equal": 1.11035525274424e-16,
+   "max_dev_from_Kijowski": 0.0006694897841926463,
+   "P_center_quarter_W_vs_Kij": [
+    0.7366560634553836,
+    0.7366473768361568
+   ]
+  },
+  "3.5-4.5": {
+   "norm_equal": 5.71826142187876e-16,
+   "max_dev_from_Kijowski": 0.4855548012536253,
+   "P_center_quarter_W_vs_Kij": [
+    0.436610934630937,
+    0.43594088506036693
+   ]
+  },
+  "3.8-4.2": {
+   "norm_equal": 1.8122703684678173e-16,
+   "max_dev_from_Kijowski": 1.0658083521983093,
+   "P_center_quarter_W_vs_Kij": [
+    0.29864572511027665,
+    0.2811720418174906
+   ]
+  }
+ },
+ "window_dependence": {
+  "canonical_max_rel_diff": 0.6351681091191712,
+  "projective_max_rel_diff": 0.0
+ },
+ "stationary": {
+  "proj_density_min_over_max": 1.3492435731251314e-11
+ }
+}
