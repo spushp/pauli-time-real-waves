@@ -27,6 +27,7 @@ STEPS = [
     "theorems_check.py",      # Theorems 1-3, 7, 13, Corollary 5, Proposition 8
     "threshold_check.py",     # Propositions 9 and 11, real Gaussian wave
     "kappa.py",               # Theorem 12: kappa = 0.2950531
+    "position_check.py",      # Remark 2: projective position for states with positive momenta
     "free_particle.py",       # section 5(a): fast and slow free wave packets
     "tails_asymptotic.py",    # Proposition 10: threshold tails
     "oscillator.py",          # Theorem 16: oscillator phase

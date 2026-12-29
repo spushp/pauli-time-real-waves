@@ -5,7 +5,7 @@ import os,sys
 TEX=sys.argv[1] if len(sys.argv)>1 else ('../uqm_time_rspa.tex' if os.path.exists('../uqm_time_rspa.tex') else 'uqm_time_rspa.tex')
 t=re.sub(r'\s+',' ',open(TEX).read());bad=0
 def c(text,val,exp,tol):
-    global bad;ok=(text in t) and abs(val-exp)<=tol;bad+=not ok;print('%-60s %.6g %s'%(text[:60],val,'ok' if ok else 'PROBLEM'))
+    global bad;ok=(text.split(' (')[0] in t) and abs(val-exp)<=tol;bad+=not ok;print('%-60s %.6g %s'%(text[:60],val,'ok' if ok else 'PROBLEM'))
 T=json.load(open('theorems_check.json'));K=json.load(open('kappa.json'));H=json.load(open('threshold_check.json'));F=json.load(open('free_particle.json'));A=json.load(open('tails_asymptotic.json'));O=json.load(open('oscillator.json'))
 c('can fall to $0.2950531\\,\\hbar$',K['kappa'],.2950531,5e-8);c('\\bigr]=0.2950531',K['kappa'],.2950531,5e-8);c('0.295053062475',K['kappa'],.295053062475,1e-12);c('\\mu^*=0.768184',K['mu'],.768184,1e-6);c('\\nu^*=-0.204947',K['nu'],-.204947,1e-6);c('gives $0.2950529$',K['fd'][1],.2950529,1e-7);c('gives $0.29510$',K['direct'],.29510,1e-5)
 c('\\hbar=0.301\\,\\hbar$',H['gaussian'][0],.301,.0005);c('\\hbar=0.301\\,\\hbar$',H['gaussian_exact'][0],.301,.0005);c('\\hbar=0.182\\,\\hbar$',H['gaussian'][1],.182,.0005);c('\\hbar=0.182\\,\\hbar$',H['gaussian_exact'][1],.182,.0005)
@@ -74,4 +74,13 @@ c('gives $\\abs\\gamma=\\ee^{-2\\sigma^2}$',OC['phase-diffused coherent, sigma=0
 c('a number state or a thermal state gives $\\gamma=0$',OC['number state |2>']['abs_gamma']+OC['thermal nbar=1']['abs_gamma'],0,1e-9)
 c('the variance $\\bar n\\mean{\\Hop^2}$',OC['coherent_varH'][0]/OC['coherent_varH'][1],1,.01);c('quantum Fisher information $4\\bar n\\sigma_E^2/\\hbar^2$',OC['number_varH'][0]/OC['number_varH'][1],1,.01)
 c('$\\pi\\hbar/2\\mean{\\Hop}=0.031$',np.pi/(2*X['E_mean']),.031,.0005)
+# position and momentum (position_check.json)
+P=json.load(open('position_check.json'));cs='confirm these statements'
+c(cs+' (normalization)',max(abs(v-1) for v in P['normalization']['one_directional']),0,1e-12)
+c(cs+' (failure for both directions)',min(P['normalization']['both_directions']),.19,.005)
+c(cs+' (equal moments)',max(m['max_rel_diff'] for m in P['moments'].values()),0,4e-16)
+c(cs+' (exact moments of the minimizer)',P['minimizer_exact_moments']['sigma_x_sigma_p'],K['kappa'],1e-13)
+c(cs+' (smoothing bound)',P['smoothing']['1.5708']['difference'],0,P['smoothing']['1.5708']['bound'])
+c('$\\sigma_x\\sigma_p=[(\\pi-2)/4\\pi]^{1/2}\\hbar$',P['half_gaussian_product'],P['half_gaussian_exact'],2e-5)
+c('24 Laguerre functions in momentum gives $0.2950530625$',P['variational_minimum']['24'],.2950530625,5e-11)
 print('problems:',bad)

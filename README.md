@@ -15,7 +15,7 @@ of at most 4σ_E²/ħ². For the harmonic oscillator the same construction gives
 the zero-point energy is included.
 
 This repository reproduces every number and figure of the paper. A run from a fresh clone gives result files that are
-identical to the reference outputs in `results/`, and all 124 numbers quoted in the manuscript agree with them.
+identical to the reference outputs in `results/`, and all 131 numbers quoted in the manuscript agree with them.
 
 ![Figure 1](figures/fig1.png)
 *Figure 1. (a) Projective time density ψ² and canonical density |Ψ|²; (b) total-variation distance between them;
@@ -31,11 +31,11 @@ python run_all.py
 ```
 
 `run_all.py` runs all scripts in the order below inside `results/` and moves the figures to `figures/`.
-A complete run takes about 9 minutes on two CPU cores, 6 of them for the Monte Carlo runs. Options:
+A complete run takes about 10 minutes on two CPU cores, 6 of them for the Monte Carlo runs. Options:
 
 * `--skip-mc` reuses the Monte Carlo tables `results/mc_proj.txt` and `results/mc_can.txt`;
 * `--tex path/to/uqm_time_rspa.tex` also compares every number quoted in the manuscript with the results
-  (`src/check_numbers.py`, 124 checks).
+  (`src/check_numbers.py`, 131 checks).
 
 The JSON result files and Monte Carlo tables in `results/` and the figures in `figures/` are the reference outputs
 used in the paper. The large intermediate files (`*.npz`, `*.npy`, `*.bin`, about 30 MB) are not stored in the
@@ -64,6 +64,7 @@ repository; `run_all.py` regenerates them.
 | `theorems_check.py` | Theorems 1–3 (real isometry, commutator, phase average), Corollary 5, Theorem 7 (equal moments), Proposition 8 (narrow-band limit), Theorem 13 (smoothing bound) | `theorems_check.json` |
 | `threshold_check.py` | Propositions 9 and 11 (domain, uncertainty relation); real Gaussian wave, 0.301 ħ and 0.182 ħ | `threshold_check.json` |
 | `kappa.py` | Theorem 12: κ = 0.295053062475 from parabolic cylinder functions, finite differences and a direct evaluation | `kappa.json` |
+| `position_check.py` | Remark 2: projective position for states with positive momenta (normalization, equal moments, threshold states, minimal product κ by exact moments and by a variational minimization, smoothing bound) | `position_check.json` |
 | `free_particle.py` | Section 5(a): fast and slow free wave packets, Kijowski's distribution, quantum flux; partial phase reference (section 7) | `free_particle.json`, `free_fast.npz`, `free_slow.npz` |
 | `tails_asymptotic.py` | Proposition 10: threshold tails and logarithmic growth of the projective variance | `tails_asymptotic.json` |
 | `oscillator.py` | Theorem 16: oscillator phase, zero-point energy, Susskind–Glogower operators, coherent states | `oscillator.json` |
